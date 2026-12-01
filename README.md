@@ -6,7 +6,7 @@ The atoms of 2D materials are usually arranged in a characteristic lattice. But 
 
 Because STEM imaging is so delicate, the images often suffer from noise and other degradation, which prevents the use of classical image processing algorithms. Deep learning models, specifically convolutional neural networks (CNNs), can be trained to locate atoms automatically through the noise. For this project, I set out to train a CNN that segments the pixels belonging to atoms. The big caveat: no annotated data exists to train these models!
 
-![Segmenting atomic columns in STEM images](figures/01_segmentation_result.png)
+![Segmenting atomic columns in STEM images](figures/01_segmentation_result_v2.png)
 
 *Segmenting atomic columns in STEM images. **Top left:** raw STEM image of an edge in monolayer MoS₂, with lattice, edge and contamination/vacuum regions. **Top right:** the raw image with segmented atoms overlaid in yellow. **Bottom left:** segmentation output of the trained CNN (U-Net); the intensity is the probability that a pixel belongs to an atom. **Bottom right:** the standard deviation of this output, reflecting the uncertainty in the model's predictions.*
 
@@ -16,11 +16,11 @@ I adapted a training pipeline from Ghosh et al. (2022) to obtain experimental im
 
 A trick to separate wrong atomic coordinates from correct ones: take an image crop around each detected coordinate, including part of its neighbourhood. Applying dimensionality reduction and clustering to these crops then filters out the wrongly located coordinates.
 
-![Pipeline for segmenting atomic columns with high confidence](figures/02_pipeline.png)
+![Pipeline for segmenting atomic columns with high confidence](figures/02_pipeline_v2.png)
 
 *Pipeline for segmenting atomic columns with high confidence. **1.** Generate clean simulated images with electron-optics simulations, create the matching segmentation masks, and add noise to emulate experimental conditions. **2.** Train a CNN (U-Net) on these simulated image–mask pairs. **3.** Apply the trained model to the experimental training set for a first round of predictions. **4.** Locate atomic coordinates in the segmentation maps and filter out wrongly located ones outside the region of interest (the lattice edge). **5.** Use the remaining coordinates to build a realistic training set of experimental image–mask pairs. **6.** Train an ensemble of models on this experimental data to estimate model uncertainty. **7.** Evaluate on a test set!*
 
-![Separating lattice coordinates from wrong coordinates](figures/03_coordinate_filtering.png)
+![Separating lattice coordinates from wrong coordinates](figures/03_coordinate_filtering_v2.png)
 
 *Separating lattice coordinates from wrong coordinates. **1.** Extract image patches from the segmentation output around every detected coordinate. **2.** Apply dimensionality reduction and clustering: the PCA-reduced space shows three distinct clusters, and the GMM centroids show that the patches fall into three image types. **3.** Assign each coordinate to its cluster to separate true lattice coordinates from wrongly classified ones.*
 
